@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  color: #1c2430;
+  background: #f6f1e8;
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-sea disabled:cursor-not-allowed disabled:bg-paper disabled:text-muted;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[13px] text-muted;
+  }
+}
+
+.motion-ecg {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ecg-draw 2.6s ease-in-out infinite;
+}
+
+.motion-beat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heart-beat 1.3s ease-in-out infinite;
+}
+
+.motion-drift {
+  animation: drift 4.5s ease-in-out infinite;
+}
+
+.motion-dot {
+  animation: dot-travel 2.6s ease-in-out infinite;
+}
+
+.motion-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bar-grow 1.8s ease-in-out infinite;
+}
+
+.motion-page {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: page-fan 2.4s ease-in-out infinite;
+}
+
+.motion-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: check-draw 2.4s ease-in-out infinite;
+}
+
+.motion-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sun-spin 8s linear infinite;
+}
+
+.motion-delay {
+  animation-delay: 0.25s;
+}
+
+.motion-delay-2 {
+  animation-delay: 0.5s;
+}
+
+.rise-in {
+  animation: rise-in 0.55s ease both;
+}
+
+@keyframes ecg-draw {
+  0% { stroke-dashoffset: 1; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes heart-beat {
+  0%, 45%, 100% { transform: scale(1); }
+  18% { transform: scale(1.14); }
+  32% { transform: scale(1); }
+  40% { transform: scale(1.08); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes dot-travel {
+  0%, 15% { opacity: 0; }
+  40%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes bar-grow {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes page-fan {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
+}
+
+@keyframes check-draw {
+  0%, 20% { stroke-dashoffset: 1; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes sun-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-art *,
+  .rise-in {
+    animation: none !important;
+  }
+}
